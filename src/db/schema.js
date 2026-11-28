@@ -46,7 +46,10 @@ db.exec(`
         id TEXT PRIMARY KEY,
         token TEXT NOT NULL UNIQUE,
         user_id TEXT NOT NULL,
+        user_agent TEXT NOT NULL,
+        ip_address TEXT NOT NULL,
         created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        revoked_at TEXT DEFAULT NULL,
         expires_at TEXT NOT NULL,
 
         FOREIGN KEY (user_id)

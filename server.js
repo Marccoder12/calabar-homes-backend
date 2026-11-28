@@ -1,9 +1,9 @@
 import dotenv from "dotenv";
 dotenv.config();
-import db from "./db/schema.js";
-import "./storage/schema.js"
+import db from "./src/db/schema.js";
+import "./src/storage/schema.js"
 
-import app from "./app.js";
+import app from "./src/app.js";
 
 const PORT = process.env.PORT || 5000;
 const server = app.listen(PORT, () => {

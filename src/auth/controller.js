@@ -28,8 +28,12 @@ export const login = async (req, res) => {
     
     try {
         const { email, password } = req.body;
-        const result = await loginUser({email: email, password: password});
+        const userAgent = req.get('user-agent') || 'unknown';
+        const result = await loginUser({email: email, password: password, ip: req.ip, userAgent: userAgent});
 
+        if(!result.success){
+            throw new Error(result.error);
+        }
         res.status(200).cookie("session", result.token, {
                 httpOnly: true,
                 // secure: process.env.NODE_ENV === "production",
@@ -40,7 +44,8 @@ export const login = async (req, res) => {
             }
         ).json({status: "success", message: "User Logged in successfully", user: result.user})
     } catch (error) {
-        console.log("Error: ", error);
+        console.log("Error oo: ", error);
+        res.status(401).json({message: error.message});
     
     }
 }

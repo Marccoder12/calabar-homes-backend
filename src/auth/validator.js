@@ -2,32 +2,15 @@
 import { findUserByEmail } from "./utils/index.js";
 import { compare } from "bcrypt";
 
-export const validateLogin = async ({ email, password }) => {
-    const errors = [];
-
+export const validateLogin = async (req, res, next) => {
+    const { email, password } = req.body;
+    if(!email || !password){
+        return res.status(400).json({message: 'Email and password required'});
+    }
     if (!email || typeof email !== "string" || !email.includes("@")) {
-        errors.push("Invalid Email");
-        return { errors, user: null };
+        return res.status(400).json({message: 'Invalid Email'});
     }
 
-    if (!password || typeof password !== "string") {
-        errors.push("Password is required");
-        return { errors, user: null };
-    }
-
-    const user = findUserByEmail(email);
-
-    if (!user) {
-        errors.push("Invalid email or password");
-        return { errors, user: null };
-    }
-
-    const passwordMatches = await compare(password, user.password);
-
-    if (!passwordMatches) {
-        errors.push("Invalid email or password");
-    }
-
-    return { errors, user };
+    next();
 };
         

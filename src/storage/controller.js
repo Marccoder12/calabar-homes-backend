@@ -5,7 +5,6 @@ import { fileURLToPath } from "node:url";
 
 
 export const uploadController = (req, res, next) => {
-    const __dirname = path.dirname(fileURLToPath(import.meta.url));
     try {
         if (!req.file) {
             return res.status(400).json({
@@ -16,7 +15,7 @@ console.log("USER ID", req.user.id);
 
         db.prepare(`UPDATE users SET avatar_url = ? WHERE id = ?`)
             .run(
-                path.resolve(__dirname, `../../data/storage/${req.file.filename}`),
+                `uploads/avatars/${req.file.filename}`,
                 req.user.id
             );
 
@@ -33,5 +32,31 @@ console.log("USER ID", req.user.id);
 
     } catch (err) {
         next(err);
+    }
+};
+
+
+export const downloadController = (req, res, next) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({
+                message: "No file uploaded"
+            });
+        }
+console.log("USER ID", req.user.id);
+
+        const result = db.prepare(`SELECT avatar_url from WHERE id = ?`)
+            .get(
+                req.user.id
+            );
+
+        res.status(200).json({
+            message: "Upload successful",
+                avatar_url: result
+        });
+
+    } catch (err) {
+        next(err);
+        
     }
 };
