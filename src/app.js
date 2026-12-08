@@ -4,12 +4,6 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import authRouter from "./auth/route.js";
 import cookieParser from "cookie-parser";
-import businessRouter from "./features/business/route.js";
-import storageRouter from "./storage/route.js";
-import path from "path";
-import { fileURLToPath } from "url";
-import adminRouter from "./features/admin/route.js";
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 
@@ -65,10 +59,6 @@ app.use((req, res, next) => {
 });
 app.use("/api", limiter); 
 
-app.use('/uploads', express.static(path.join(__dirname, '..', 'data', 'storage')));
-console.log(path.join(__dirname, '..', 'data', 'storage'));
-
-// app.post
 
 // Routes
 app.get("/api/health", (req, res) => {
@@ -79,9 +69,6 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRouter);
-app.use("/api/business", businessRouter);
-app.use("/api/storage", storageRouter);
-app.use("/api/admin", adminRouter);
 
 // 404 handler
 app.use((req, res) => {

@@ -1,7 +1,3 @@
-
-import { findUserByEmail } from "./utils/index.js";
-import { compare } from "bcrypt";
-
 export const validateLogin = async (req, res, next) => {
     const { email, password } = req.body;
     if(!email || !password){
