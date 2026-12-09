@@ -20,5 +20,12 @@ jobs:
         env:
           PAT: ${{ secrets.PERSONAL_REPO_TOKEN }}
         run: |
-          git remote add personal https://x-access-token:${PAT}@github.com/Marccoder12/calabar-homes-backend.git
+          if [ -z "$PAT" ]; then
+            echo "PERSONAL_REPO_TOKEN secret is missing or unavailable."
+            exit 1
+          fi
+
+          git remote add personal \
+            "https://x-access-token:${PAT}@github.com/Marccoder12/calabar-homes-backend.git"
+
           git push personal HEAD:main --force
