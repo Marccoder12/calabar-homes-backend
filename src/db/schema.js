@@ -1,9 +1,9 @@
-import "dotenv";
+import "dotenv/config";
 import { createClient } from "@libsql/client"
 
 const db = createClient({
     url: process.env.DATABASE_URL,
-    authToken: process.env.TURSO_AUTH_TOKEN
+    authToken: process.env.DATABASE_AUTH_TOKEN
 });
 
 db.execute({

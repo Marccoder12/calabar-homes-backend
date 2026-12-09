@@ -1,7 +1,5 @@
-import dotenv from "dotenv";
-dotenv.config();
+import dotenv from "dotenv/config";
 import db from "./src/db/schema.js";
-import "./src/storage/schema.js"
 
 import app from "./src/app.js";
 

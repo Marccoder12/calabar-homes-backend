@@ -1,4 +1,4 @@
-import dotenv from "dotenv";
+import dotenv from "dotenv/config";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 
 const app = express();
 
+console.log(`Client URL: ${process.env.CLIENT_URL}`)
 const allowedOrigins = [
     "http://localhost:5173",
     `${process.env.CLIENT_URL}`,
