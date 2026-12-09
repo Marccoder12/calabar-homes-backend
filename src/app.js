@@ -12,7 +12,7 @@ console.log(`Client URL: ${process.env.CLIENT_URL}`)
 const allowedOrigins = [
     "http://localhost:5173",
     "https://elude-array-daylong.ngrok-free.dev",
-    "https://calabar-admin.vercel.app"
+    "https://admin-dashboard-two-azure-84.vercel.app"
 ];
 
 // Security
@@ -57,7 +57,7 @@ app.use((req, res, next) => {
 
     next();
 });
-app.use("/api", limiter); 
+app.use("/api", limiter);
 
 
 // Routes
