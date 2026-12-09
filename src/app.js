@@ -11,9 +11,7 @@ const app = express();
 console.log(`Client URL: ${process.env.CLIENT_URL}`)
 const allowedOrigins = [
     "http://localhost:5173",
-    `${process.env.CLIENT_URL}`,
-    "http://localhost:3000",
-    "http://localhost:5500",
+    "https://elude-array-daylong.ngrok-free.dev",
     "https://calabar-admin.vercel.app"
 ];
 
